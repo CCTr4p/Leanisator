@@ -2,28 +2,6 @@
 
 Řetěz: **Tune → Gate → EQ → Comp → De-ess → Drive → Double → Chorus → Delay → Verb → Haze → Limit → Output**
 Fialové codeine UI: stékající syrup, bubliny a tekutina, která stoupá podle hlasitosti. 5 presetů (Codeine Dream, Hard Tune, Dark Trap, Wide Pluto, Drowned Lean).
-
-## Jak získat zkompilovaný plugin (bez instalace čehokoliv)
-1. Vytvoř si na GitHubu prázdný repozitář a nahraj do něj celý obsah této složky (včetně skryté složky `.github`).
-2. Otevři záložku **Actions** → workflow **Build Leanisator** se spustí sám (nebo ho spusť ručně: *Run workflow*).
-3. Po dokončení (cca 10–15 min) stáhni artefakt pro svůj systém: `Leanisator-VST3-Windows`, `-macOS` nebo `-Linux`.
-
-## Lokální build (volitelně)
-```
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release --target Leanisator_VST3
-```
-Potřebuješ CMake 3.22+, Git a kompilátor (Visual Studio 2022 / Xcode / GCC). JUCE se stáhne automaticky.
-
-## Instalace pro Audacity 4
-Audacity 4 načítá **VST3** (Windows, macOS, Linux), na Macu i AU. VST2 nepodporuje.
-Zkopíruj složku `Leanisator.vst3` do:
-- Windows: `C:\Program Files\Common Files\VST3\`
-- macOS: `~/Library/Audio/Plug-Ins/VST3/` (u staženého nepodepsaného pluginu ještě `xattr -cr Leanisator.vst3`)
-- Linux: `~/.vst3/`
-
-Pak v Audacity otevři správce pluginů, spusť **Rescan** a Leanisator povol. Použij ho jako real-time efekt na stopě.
-
 ## Poznámky
 - Latence je asi 28 ms (Tune), plugin ji hlásí hostiteli.
 - Tune je PSOLA (pracuje po periodách hlasu): při tvrdém nastavení (Speed 0) drží tón rovně jako Future/Uzi. Barva hlasu se zachová při běžných korekcích do ~1 půltónu, při velkých skocích (3+ půltóny) se zeslabí nejnižší formant.
